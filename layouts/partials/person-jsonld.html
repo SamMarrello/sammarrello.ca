@@ -1,0 +1,15 @@
+{{- /* schema.org Person. The sameAs list is what links your profiles together. */ -}}
+{{- $p := site.Params -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "@id" (printf "%s#person" site.Home.Permalink)
+  "name" $p.name
+  "url" site.Home.Permalink
+  "jobTitle" $p.job_title
+  "address" (dict "@type" "PostalAddress" "addressLocality" $p.locality "addressRegion" $p.region "addressCountry" $p.country)
+-}}
+{{- with $p.knows_about }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
+{{- with $p.same_as }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+{{- with $p.org_name }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" . "url" $p.org_url)) }}{{ end -}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

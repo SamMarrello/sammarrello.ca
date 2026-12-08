@@ -1,0 +1,42 @@
+# Personal site for Sam Marrello.
+# Change baseURL once you own the domain (see README).
+baseURL = "https://sammarrello.ca/"
+languageCode = "en-ca"
+title = "Sam Marrello"
+enableRobotsTXT = true
+
+# Full-content RSS feed at /index.xml so dev.to can import posts
+# with a canonical link pointing back here.
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+
+[permalinks]
+  posts = "/posts/:slug/"
+
+# Keys are lowercase on purpose (Hugo lowercases param keys anyway).
+[params]
+  # Used in <meta name="description"> and search snippets.
+  # Keep "Sam Marrello" in it: that's the query you're trying to win.
+  description = "Sam Marrello is a backend developer in Kingston, Ontario, building Kestral, a parcel-level feasibility engine for Canadian infill housing."
+
+  # schema.org Person block (layouts/partials/person-jsonld.html).
+  # Tells Google the site, LinkedIn, GitHub etc. are all the same person.
+  name = "Sam Marrello"
+  job_title = "Backend Software Developer"
+  locality = "Kingston"
+  region = "ON"
+  country = "CA"
+  knows_about = ["Go", "PostGIS", "Google Cloud", "Kotlin", "event-driven systems", "housing feasibility", "municipal data"]
+
+  # What you're building. Set org_name = "" to drop it.
+  org_name = "Kestral"
+  org_url = "https://kestral.ca"
+
+  # Every profile you control that uses your full name. Add as you make them.
+  # The same name spelled the same way everywhere matters more than the count.
+  same_as = [
+    "https://www.linkedin.com/in/sam-marrello-aba492132/",
+    # "https://github.com/YOUR_HANDLE",
+    # "https://dev.to/YOUR_HANDLE",
+  ]

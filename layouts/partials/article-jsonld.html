@@ -1,0 +1,12 @@
+{{- /* BlogPosting that points its author back at the Person on the home page. */ -}}
+{{- $author := dict "@type" "Person" "@id" (printf "%s#person" site.Home.Permalink) "name" site.Params.name "url" site.Home.Permalink -}}
+{{- $article := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "url" .Permalink
+  "datePublished" (.Date.Format "2006-01-02")
+  "dateModified" (.Lastmod.Format "2006-01-02")
+  "author" $author
+-}}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
