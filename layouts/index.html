@@ -21,7 +21,7 @@
   <h2>Elsewhere</h2>
   <ul class="links">
     {{ range . }}<li><a href="{{ . }}" rel="me">{{ (urls.Parse .).Host | strings.TrimPrefix "www." }}</a></li>{{ end }}
-    {{ with site.Params.org_url }}<li><a href="{{ . }}">{{ site.Params.org_name }}</a></li>{{ end }}
+    {{ range site.Params.orgs }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
   </ul>
 </section>
 {{ end }}

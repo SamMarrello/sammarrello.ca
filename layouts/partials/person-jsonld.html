@@ -11,5 +11,9 @@
 -}}
 {{- with $p.knows_about }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
 {{- with $p.same_as }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
-{{- with $p.org_name }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" . "url" $p.org_url)) }}{{ end -}}
+{{- with $p.orgs }}
+  {{- $orgs := slice }}
+  {{- range . }}{{ $orgs = $orgs | append (dict "@type" "Organization" "name" .name "url" .url) }}{{ end }}
+  {{- $person = merge $person (dict "worksFor" $orgs) }}
+{{- end -}}
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
